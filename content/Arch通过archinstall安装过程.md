@@ -224,6 +224,9 @@ sudo nano /etc/iwd/main.conf
 [General]
 EnableNetworkConfiguration=true
 
+[Network]
+NameResolvingService=systemd
+
 sudo systemctl enable iwd.service --now
 sudo systemctl enable systemd-resolved.service --now
 systemctl restart iwd
