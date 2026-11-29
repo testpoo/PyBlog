@@ -1,4 +1,4 @@
-title: debian安装设置
+title: Debian安装设置
 date: 2026-10-21
 category: 系统安装
 tag: gnome, xfce, kde, sway, labwc, wayfire

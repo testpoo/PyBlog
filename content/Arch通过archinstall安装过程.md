@@ -175,7 +175,7 @@ font=FreeMono:size=12
 #### 7.1 安装Labwc及相关软件
 
 ```
-sudo pacman -S firefox firefox-ublock-origin thunar gvfs xarchiver thunar-archive-plugin foot fcitx5 fcitx5-rime rime-wubi git wl-clipboard ristretto libreoffice-fresh libreoffice-fresh-zh-cn man-db 7zip swaybg swayidle swaylock wlr-randr brightnessctl wlopm mako grim slurp colloid-icon-theme-git upower
+sudo pacman -S firefox firefox-ublock-origin thunar gvfs xarchiver thunar-archive-plugin foot fcitx5 fcitx5-rime rime-wubi git wl-clipboard ristretto libreoffice-fresh libreoffice-fresh-zh-cn man-db 7zip swaybg swayidle swaylock wlr-randr brightnessctl wlopm mako grim slurp colloid-icon-theme-git upower xfce4-panel xfce4-appfinder mousepad wtype xfce4-genmon-plugin
 
 PooMusic: python-mutagen gst-plugins-good
 WeChat: xcb-util-image
@@ -194,7 +194,7 @@ sudo pacman -Rns alacritty htop smartmontools vim wget lightdm lightdm-gtk-greet
 
 #### 7.3.设置 Fcitx5 初始配置
 
-配置 Group 直接启动 fcitx5 是只有西文键盘的，把下面的内容粘贴到 ~/.config/fcitx5/profile
+配置 Group 直接启动 fcitx5 是只有西文键盘的，把下面的内容粘贴到 nano ~/.config/fcitx5/profile
 ```
 [Groups/0]
 # Group Name
@@ -233,7 +233,7 @@ systemctl restart iwd
 
 ```
 # 禁用声卡
-/home/poo/.local/state/wireplumber/default-profile
+nano /home/poo/.local/state/wireplumber/default-profile
 [default-profile]
 alsa_card.pci-0000_00_1f.3=off
 
