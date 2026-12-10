@@ -1,5 +1,5 @@
 title: Arch通过archinstall安装过程
-date: 2026-10-30
+date: 2026-12-10
 category: 系统安装
 tag: xfce, kde, sway, labwc
 
@@ -44,14 +44,8 @@ sudo pacman -Sy archlinuxcn-keyring
 # 安装的软件
 sudo pacman -S firefox libreoffice-fresh libreoffice-fresh-zh-cn git firefox-ublock-origin fcitx5 fcitx5-rime rime-wubi blueman qogir-icon-theme-git wqy-zenhei xfce4-docklike-plugin
 
-# PooMusic需要
-gst-plugins-good python-mutagen
-
-# 微信需要
-xcb-util-image xcb-util-renderutil xcb-util-wm
-
-# sublime输入需要
-fcitx5-gtk fcitx5-qt
+PooMusic: python-gobject python-mutagen gst-plugins-good
+WeChat: xcb-util-image
 
 # 卸载的软件
 sudo pacman -Rns htop xfburn vim parole xfce4-sensors-plugin xfce4-notes-plugin xfce4-dict xfce4-sensors-plugin xfce4-notes-plugin xfce4-dict xfce4-whiskermenu-plugin xfce4-weather-plugin xfce4-wavelan-plugin xfce4-verve-plugin xfce4-timer-plugin xfce4-smartbookmark-plugin xfce4-cpufreq-plugin xfce4-cpugraph-plugin xfce4-diskperf-plugin xfce4-battery-plugin xfce4-systemload-plugin xfce4-xkb-plugin xfce4-netload-plugin xfce4-mailwatch-plugin xfce4-clipman-plugin xfce4-fsguard-plugin xfce4-genmon-plugin xfce4-eyes-plugin xfce4-mount-plugin xfce4-mpc-plugin xfce4-time-out-plugin
@@ -177,7 +171,7 @@ font=FreeMono:size=12
 ```
 sudo pacman -S firefox firefox-ublock-origin thunar gvfs xarchiver thunar-archive-plugin foot fcitx5 fcitx5-rime rime-wubi git wl-clipboard ristretto libreoffice-fresh libreoffice-fresh-zh-cn man-db 7zip swaybg swayidle swaylock wlr-randr brightnessctl wlopm mako grim slurp colloid-icon-theme-git upower xfce4-panel xfce4-appfinder mousepad wtype xfce4-genmon-plugin
 
-PooMusic: python-mutagen gst-plugins-good
+PooMusic: python-gobject python-mutagen gst-plugins-good
 WeChat: xcb-util-image
 topbar: gtk-layer-shell python-gobject
 
@@ -214,6 +208,18 @@ Layout=
 0=Default
 ```
 DefaultIM=xx 为设置默认输入法，后面的Group中的Name为具体的输入法名字，按0，1，2……这样的编号排序，修改文件时，在要fcitx5关闭状态下，否则修改不生效。
+
+- fcitx5-rime输入法设置
+
+```
+sudo apt install fcitx5-rime rime-data-wubi
+nano ~/.local/share/fcitx5/rime/default.custom.yaml
+patch:
+  schema_list:
+    - schema: wubi_pinyin
+    - schema: luna_pinyin_simp
+    - schema: wubi86
+```
 
 #### 7.4. iwd无法联网
 
@@ -265,6 +271,36 @@ aur地址：https://aur.archlinux.org/packages
 git clone [package URL]
 cd [package name]
 makepkg -si
+```
+
+- 生成WeChat Arch包
+
+```
+1. 下载https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb
+2. 解压得到opt和usr目录
+3. 在/usr/bin目录下生成wechat文件
+4. 在根目录生成.PKGINFO文件
+5. 执行 tar --zstd -cf WeChatLinux_x86_64.pkg.tar.zst * .PKGINFO
+```
+
+/usr/bin/wechat
+```
+#!/bin/sh
+exec /opt/wechat/wechat
+```
+
+.PKGINFO 里面内容按实际情况修改
+```
+pkgname = wechat
+pkgver = 4.1.13.29-1
+pkgdesc = 微信是一种生活方式. This is a repackage of WeChat.
+builddate = 20261210
+packager = WeChat Team <>
+size = 771611
+arch = x86_64
+url = https://weixin.qq.com/
+license = custom
+depend = noto-fonts-cjk
 ```
 
 ### 9.pacman命令
