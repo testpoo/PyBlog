@@ -274,12 +274,12 @@ calendar {padding: 0 5px; font-weight: bold;border-radius: 5px;font-size: 14px;b
 
 #### 9.1. 安装Sway及相关软件
 ```
-sudo apt install fcitx5 fcitx5-rime rime-data-wubi thunar xarchiver pipewire-audio blueman thunar-archive-plugin fonts-noto-cjk sway swaybg swayidle swaylock foot wofi xwayland grim git brightnessctl wl-clipboard slurp upower webext-ublock-origin-firefox firefox-esr firefox-esr-l10n-zh-cn libglib2.0-bin iwd papirus-icon-theme
+sudo apt install fcitx5 fcitx5-rime rime-data-wubi thunar xarchiver pipewire-audio bluez thunar-archive-plugin fonts-noto-cjk sway swaybg swayidle swaylock foot wofi xwayland grim git brightnessctl wl-clipboard slurp upower webext-ublock-origin-firefox firefox-esr firefox-esr-l10n-zh-cn libglib2.0-bin iwd mako-notifier
 
 # wl-clipboard 剪切板
 # slurp 截图选框
 
-sudo apt autoremove --purge wpasupplicant
+sudo apt autoremove --purge wpasupplicant vim-tiny vim-common fcitx5-config-qt
 ```
 
 #### 9.2. 启动Sway
@@ -355,7 +355,7 @@ genmon_box（容器）、genmon_image（图标）、genmon_value（纯文本）�
 
 #### 11.1. 安装wayfire及相关软件
 ```
-sudo apt install wayfire swaybg swayidle swaylock fcitx5 fcitx5-rime rime-data-wubi thunar xarchiver pipewire-audio blueman thunar-archive-plugin fonts-noto-cjk xfce4-terminal xfce4-appfinder seatd xwayland git brightnessctl firefox-esr webext-ublock-origin-firefox firefox-esr-l10n-zh-cn mako-notifier grim wl-clipboard slurp libglib2.0-bin waybar chromium chromium-l10n
+sudo apt install wayfire swaybg swayidle swaylock fcitx5 fcitx5-rime rime-data-wubi thunar xarchiver pipewire-audio blueman thunar-archive-plugin fonts-noto-cjk xfce4-terminal xfce4-appfinder seatd xwayland git brightnessctl firefox-esr webext-ublock-origin-firefox firefox-esr-l10n-zh-cn mako-notifier grim wl-clipboard slurp libglib2.0-bin waybar
 ```
 
 #### 11.2. 启动wayfire
@@ -369,7 +369,7 @@ fi
 
 #### 11.3. wayfire
 ```
-cp /usr/share/wayfire/examples/wayfire.ini ~/.config/wayfire.ini
+cp /usr/share/doc/wayfire/examples/wayfire.ini ~/.config/wayfire.ini
 ```
 
 #### 11.4. 设置终端(foot)字体大小
