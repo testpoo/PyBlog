@@ -1,5 +1,5 @@
 title: Debian安装设置
-date: 2026-10-21
+date: 2026-12-17
 category: 系统安装
 tag: gnome, xfce, kde, sway, labwc, wayfire
 
@@ -19,10 +19,13 @@ tag: gnome, xfce, kde, sway, labwc, wayfire
 
 ```
 # 方法一
+安装debian的时候，选择不使用root登录
+
+# 方法二
 su root
 nano /etc/sudoers添加 username ALL=(ALL:ALL) ALL
 
-# 方法二
+# 方法三
 useradd -a -G sudo username
 reboot
 ```
@@ -42,21 +45,25 @@ sudo update-grub，该命令将刚才的修改更新至 /boot/grub/grub.cfg 文�
 
 <https://mirrors.tuna.tsinghua.edu.cn/help/debian/>
 
-- 传统格式（/etc/apt/sources.list）
+- 传统格式（/etc/apt/sources.list）stable
 
 ```
 # 默认注释了源码镜像以提高 apt update 速度，如有需要可自行取消注释
-deb https://mirrors.tuna.tsinghua.edu.cn/debian/ testing main contrib non-free non-free-firmware
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ testing main contrib non-free non-free-firmware
-deb https://mirrors.tuna.tsinghua.edu.cn/debian/ testing-updates main contrib non-free non-free-firmware
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ testing-updates main contrib non-free non-free-firmware
-deb https://mirrors.tuna.tsinghua.edu.cn/debian/ testing-backports main contrib non-free non-free-firmware
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ testing-backports main contrib non-free non-free-firmware
-deb https://mirrors.tuna.tsinghua.edu.cn/debian-security testing-security main contrib non-free non-free-firmware
-# deb-src https://mirrors.tuna.tsinghua.edu.cn/debian-security testing-security main contrib non-free non-free-firmware
+deb https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie main contrib non-free non-free-firmware
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie main contrib non-free non-free-firmware
+
+deb https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-updates main contrib non-free non-free-firmware
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-updates main contrib non-free non-free-firmware
+
+deb https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-backports main contrib non-free non-free-firmware
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-backports main contrib non-free non-free-firmware
+
+# 以下安全更新软件源为镜像站配置
+deb https://mirrors.tuna.tsinghua.edu.cn/debian-security trixie-security main contrib non-free non-free-firmware
+# deb-src https://mirrors.tuna.tsinghua.edu.cn/debian-security trixie-security main contrib non-free non-free-firmware
 ```
 
-- DEB822 格式（/etc/apt/sources.list.d/debian.sources）
+- DEB822 格式（/etc/apt/sources.list.d/debian.sources）testing
 
 ```
 Types: deb
@@ -274,7 +281,7 @@ calendar {padding: 0 5px; font-weight: bold;border-radius: 5px;font-size: 14px;b
 
 #### 9.1. 安装Sway及相关软件
 ```
-sudo apt install fcitx5 fcitx5-rime rime-data-wubi thunar xarchiver pipewire-audio bluez thunar-archive-plugin fonts-noto-cjk sway swaybg swayidle swaylock foot wofi xwayland grim git brightnessctl wl-clipboard slurp upower webext-ublock-origin-firefox firefox-esr firefox-esr-l10n-zh-cn libglib2.0-bin iwd mako-notifier
+sudo apt install fcitx5 fcitx5-rime rime-data-wubi thunar xarchiver pipewire bluez thunar-archive-plugin fonts-noto-cjk sway swaybg swayidle swaylock foot wofi xwayland grim git brightnessctl wl-clipboard slurp upower webext-ublock-origin-firefox firefox-esr libglib2.0-bin iwd mako-notifier
 
 # wl-clipboard 剪切板
 # slurp 截图选框
@@ -296,12 +303,12 @@ fi
 
 #### 10.1. 安装labwc及相关软件
 ```
-sudo apt install labwc swaybg swayidle swaylock wlr-randr fcitx5 fcitx5-rime rime-data-wubi thunar thunar-archive-plugin xfce4-panel xfce4-appfinder xfce4-terminal xfce4-genmon-plugin xarchiver pipewire-audio bluez fonts-noto-cjk git brightnessctl wlopm mako-notifier grim slurp wl-clipboard wtype iwd ristretto libglib2.0-bin firefox-esr webext-ublock-origin-firefox zram-tools libnotify-bin elementary-xfce-icon-theme libreoffice libreoffice-gtk3 libreoffice-l10n-zh-cn upower
+sudo apt install labwc swaybg swayidle swaylock wlr-randr fcitx5 fcitx5-rime rime-data-wubi thunar thunar-archive-plugin xfce4-panel xfce4-appfinder foot xfce4-genmon-plugin xarchiver pipewire bluez fonts-noto-cjk git brightnessctl wlopm mako-notifier grim slurp wl-clipboard wtype iwd ristretto libglib2.0-bin firefox-esr webext-ublock-origin-firefox zram-tools libnotify-bin libreoffice libreoffice-gtk3 libreoffice-l10n-zh-cn upower
 
 sudo apt autoremove --purge wpasupplicant vim-tiny vim-common fcitx5-config-qt
 
 # PooMusic
-sudo apt install gstreamer1.0-plugins-good python3-gst-1.0 python3-mutagen
+sudo apt install gir1.2-gtk-3.0 gstreamer1.0-plugins-good python3-gst-1.0 python3-mutagen
 
 # topbar
 sudo apt install gir1.2-gtklayershell-0.1 gir1.2-gtk-3.0
