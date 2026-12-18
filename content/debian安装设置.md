@@ -303,9 +303,9 @@ fi
 
 #### 10.1. 安装labwc及相关软件
 ```
-sudo apt install labwc swaybg swayidle swaylock wlr-randr fcitx5 fcitx5-rime rime-data-wubi thunar thunar-archive-plugin xfce4-panel xfce4-appfinder foot xfce4-genmon-plugin xarchiver pipewire bluez fonts-noto-cjk git brightnessctl wlopm mako-notifier grim slurp wl-clipboard wtype iwd ristretto libglib2.0-bin firefox-esr webext-ublock-origin-firefox zram-tools libnotify-bin libreoffice libreoffice-gtk3 libreoffice-l10n-zh-cn upower
+sudo apt install labwc swaybg swayidle swaylock wlr-randr fcitx5 fcitx5-rime rime-data-wubi thunar thunar-archive-plugin xfce4-panel xfce4-appfinder foot xfce4-genmon-plugin xarchiver pipewire bluez fonts-noto-cjk git brightnessctl wlopm mako-notifier grim slurp wl-clipboard wtype iwd ristretto libglib2.0-bin firefox-esr webext-ublock-origin-firefox zram-tools libnotify-bin gvfs-backends mate-polkit libreoffice libreoffice-gtk3 libreoffice-l10n-zh-cn upower
 
-sudo apt autoremove --purge wpasupplicant vim-tiny vim-common fcitx5-config-qt
+sudo apt autoremove --purge wpasupplicant vim-tiny vim-common fcitx5-config-qt ukui-polkit
 
 # PooMusic
 sudo apt install gir1.2-gtk-3.0 gstreamer1.0-plugins-good python3-gst-1.0 python3-mutagen
@@ -352,6 +352,9 @@ gsettings set org.gnome.desktop.interface icon-theme "图标主题名称"  # 设
 # 启动pipewire
 systemctl --user status pipewire
 systemctl --user start pipewire
+
+# 启动mate-polkit
+/usr/libexec/polkit-mate-authentication-agent-1
 
 # xfce4-genmon-plugin稳定版是4.1.1, 4.2以后才支持<css>标签，目前只支持gtk.css中书写， 所以强制在稳定版本中安装4.3
 # xfce4-genmon-plugin css tag
